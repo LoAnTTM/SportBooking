@@ -72,7 +72,7 @@ class AxiosConfig {
       typeof config.data === 'object' &&
       !(config.data instanceof FormData) &&
       typeof config.headers['Content-Type'] === 'string' &&
-      config.headers['Content-Type']?.includes('application/json')
+      config.headers['Content-Type'].includes('application/json')
     ) {
       config.data = snakecaseKeys(config.data, { deep: true });
     }
@@ -91,10 +91,12 @@ class AxiosConfig {
   }
 
   private onResponse(response: AxiosResponse): AxiosResponse {
+    const contentType = response.headers['content-type'];
     if (
       response.data &&
       typeof response.data === 'object' &&
-      response.headers['content-type']?.includes('application/json')
+      typeof contentType === 'string' &&
+      contentType.includes('application/json')
     ) {
       response.data = camelcaseKeys(response.data, { deep: true });
     }

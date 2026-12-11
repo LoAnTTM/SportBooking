@@ -79,10 +79,12 @@ class AxiosConfig {
   }
 
   private onResponse(response: AxiosResponse): AxiosResponse {
+    const contentType = response.headers['content-type'];
     if (
       response.data &&
       typeof response.data === 'object' &&
-      response.headers['content-type']?.includes('application/json')
+      typeof contentType === 'string' &&
+      contentType.includes('application/json')
     ) {
       response.data = camelcaseKeys(response.data, { deep: true });
     }
