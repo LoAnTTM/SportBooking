@@ -2,10 +2,13 @@ package utils
 
 import (
 	"encoding/json"
+	"net/http/httptest"
+	"net/url"
 	"testing"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"github.com/valyala/fasthttp"
 )
 
@@ -174,30 +177,23 @@ func TestFiberCtx_ParseUUID(t *testing.T) {
 			t.Parallel()
 			app := fiber.New()
 
-			// Create a new request context
-			fastCtx := &fasthttp.RequestCtx{}
-			ctx := app.AcquireCtx(fastCtx)
-			defer app.ReleaseCtx(ctx)
-
-			// Set up a test route with parameter
+			var got string
+			var parseErr error
 			app.Get("/:id", func(c fiber.Ctx) error {
-				return nil
+				fctx := &FiberCtx{Fctx: c}
+				got, parseErr = fctx.ParseUUID("id")
+				return c.SendStatus(fiber.StatusNoContent)
 			})
 
-			// Set the route parameters
-			ctx.Request().SetRequestURI("/" + tt.param)
-			ctx.Method(fiber.MethodGet)
-
-			// Handle the request to set up params
-			app.Handler()(ctx.Context())
-
-			fctx := &FiberCtx{Fctx: ctx}
-			got, err := fctx.ParseUUID("id")
+			response, err := app.Test(httptest.NewRequest(fiber.MethodGet, "/"+tt.param, nil))
+			require.NoError(t, err)
+			defer response.Body.Close()
+			require.Equal(t, fiber.StatusNoContent, response.StatusCode)
 			if tt.wantErr {
-				assert.Error(t, err)
+				assert.Error(t, parseErr)
 				return
 			}
-			assert.NoError(t, err)
+			assert.NoError(t, parseErr)
 			assert.Equal(t, tt.want, got)
 		})
 	}
@@ -254,19 +250,26 @@ func TestFiberCtx_ParseQuery(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			app := fiber.New()
-			ctx := app.AcquireCtx(&fasthttp.RequestCtx{})
-
-			for k, v := range tt.query {
-				ctx.Query(k, v)
+			var got map[string]string
+			var parseErr error
+			app.Get("/", func(c fiber.Ctx) error {
+				fctx := &FiberCtx{Fctx: c}
+				got, parseErr = fctx.ParseQuery(tt.keys...)
+				return c.SendStatus(fiber.StatusNoContent)
+			})
+			query := url.Values{}
+			for key, value := range tt.query {
+				query.Set(key, value)
 			}
-
-			fctx := &FiberCtx{Fctx: ctx}
-			got, err := fctx.ParseQuery(tt.keys...)
+			response, err := app.Test(httptest.NewRequest(fiber.MethodGet, "/?"+query.Encode(), nil))
+			require.NoError(t, err)
+			defer response.Body.Close()
+			require.Equal(t, fiber.StatusNoContent, response.StatusCode)
 			if tt.wantErr {
-				assert.Error(t, err)
+				assert.Error(t, parseErr)
 				return
 			}
-			assert.NoError(t, err)
+			assert.NoError(t, parseErr)
 			assert.Equal(t, tt.want, got)
 		})
 	}

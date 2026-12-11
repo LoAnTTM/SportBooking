@@ -9,9 +9,10 @@ import GoogleIcon from '@/ui/icon/Google';
 
 export type GoogleSignInProps = {
   onPress: () => void;
+  title?: string;
 };
 
-const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onPress }) => {
+const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onPress, title }) => {
   const { theme } = useContext(ThemeContext);
   const styles = createStyles(theme);
 
@@ -19,7 +20,7 @@ const GoogleSignIn: React.FC<GoogleSignInProps> = ({ onPress }) => {
     <Button
       buttonStyle={styles.button}
       textStyle={styles.buttonText}
-      title={i18next.t('login.google')}
+      title={title ?? i18next.t('login.google')}
       onPress={onPress}
       before={<GoogleIcon size={22} />}
     />

@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/spb/awa", "/spb/oma", "/spb/uma"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: gomod
+    directory: "/spb/bsa"
+    schedule:
+      interval: weekly
+  - package-ecosystem: bundler
+    directories: ["/spb/oma", "/spb/uma"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directories: ["/spb/oma/android", "/spb/uma/android"]
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

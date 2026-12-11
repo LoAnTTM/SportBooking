@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useRef } from 'react';
-import { StyleProp, View, ViewStyle } from 'react-native';
+import { FlatListProps, StyleProp, View, ViewStyle } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 
 import SliderItem from '@/ui/slider/SliderItem';
@@ -35,6 +35,10 @@ function Slider<T>({
     },
   });
 
+  // Reanimated registers the handler natively. Its scroll event type requires
+  // zoomScale, which React Native declares as optional and this handler never reads.
+  const onScroll = onScrollHandler as FlatListProps<T>['onScroll'];
+
   useEffect(() => {
     if (
       flatListRef.current &&
@@ -63,7 +67,7 @@ function Slider<T>({
         showsHorizontalScrollIndicator={false}
         pagingEnabled
         snapToInterval={width}
-        onScroll={onScrollHandler}
+        onScroll={onScroll}
         getItemLayout={(_, index) => ({
           length: width,
           offset: width * index,

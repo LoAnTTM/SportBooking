@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { logDebug } from '@/helpers/logger';
 import { getData, removeData, storeData } from '@/helpers/storage';
 import authService from '@/services/auth.service';
-import { LoginRequest, RegisterRequest } from '@/services/types';
+import { LoginRequest } from '@/services/types';
 import { createSelectors } from '@/zustand/selectors';
 
 interface AuthState {
@@ -20,7 +20,6 @@ interface AuthActions {
   checkIsLoggedIn: () => Promise<void>;
   login: (data: LoginRequest) => Promise<void>;
   logout: () => Promise<void>;
-  register: (data: RegisterRequest) => Promise<void>;
   verifyRegisterToken: (data: {
     token: number;
     email: string;
@@ -109,13 +108,6 @@ const useAuthStoreBase = create<AuthState & AuthActions>((set, get) => ({
       email: '',
       fullName: '',
     }));
-  },
-
-  register: async (data: RegisterRequest) => {
-    const res = await authService.register(data);
-    if (res instanceof Error) {
-      throw res;
-    }
   },
 
   verifyRegisterToken: async (data) => {

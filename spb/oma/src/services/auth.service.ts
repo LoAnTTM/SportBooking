@@ -8,7 +8,7 @@ import { logError } from '@/helpers/logger';
 import { removeData, storeData } from '@/helpers/storage';
 import { apiFactory, ApiResponse } from '@/services/http';
 import {
-  LoginRequest, LoginResponse, RefreshTokenResponse, RegisterRequest
+  LoginRequest, LoginResponse, RefreshTokenResponse
 } from '@/services/types';
 
 export interface IAuthService {
