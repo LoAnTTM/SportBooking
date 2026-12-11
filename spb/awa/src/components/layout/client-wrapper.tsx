@@ -20,36 +20,43 @@ const ClientWrapper = ({ children, title, showSearch = false }: ClientWrapperPro
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is authenticated
-    const token = localStorage.getItem('token');
-    const user = localStorage.getItem('user');
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      // Check if user is authenticated
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
 
-    if (!token || !user) {
-      // Redirect to login if not authenticated
-      router.push('/auth/login');
-    } else {
-      try {
-        // Parse user to check role
-        const userData = JSON.parse(user);
-        if (userData.role !== 'admin') {
-          // Clear invalid user data
+      if (!token || !user) {
+        // Redirect to login if not authenticated
+        router.push('/auth/login');
+      } else {
+        try {
+          // Parse user to check role
+          const userData = JSON.parse(user);
+          if (userData.role !== 'admin') {
+            // Clear invalid user data
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            router.push('/auth/login');
+          } else {
+            setIsAuthenticated(true);
+            // Validate user role
+            validateUserRole();
+          }
+        } catch (err) {
+          console.error('Failed to parse user data:', err);
           localStorage.removeItem('token');
           localStorage.removeItem('user');
           router.push('/auth/login');
-        } else {
-          setIsAuthenticated(true);
-          // Validate user role
-          validateUserRole();
         }
-      } catch (err) {
-        console.error('Failed to parse user data:', err);
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        router.push('/auth/login');
       }
-    }
 
-    setIsLoading(false);
+      setIsLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
   if (isLoading) {

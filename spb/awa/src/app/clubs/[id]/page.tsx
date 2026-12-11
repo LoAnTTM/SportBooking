@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 
 import MainLayout from '@/components/layout/main-layout';
@@ -58,7 +58,8 @@ interface Club {
   units?: Unit[];
 }
 
-export default function ClubDetailsPage({ params }: { params: { id: string } }) {
+export default function ClubDetailsPage() {
+  const params = useParams<{ id: string }>();
   const [club, setClub] = useState<Club | null>(null);
   const [units, setUnits] = useState<Unit[]>([]);
   const [loading, setLoading] = useState<boolean>(true);

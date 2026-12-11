@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - run: npx --no-install next typegen
+        if: ${{ matrix.app == 'awa' }}
       - run: npx --no-install tsc --noEmit
       - run: npm run lint
         if: ${{ !cancelled() }}

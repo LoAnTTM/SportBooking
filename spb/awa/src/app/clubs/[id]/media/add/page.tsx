@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import MainLayout from '@/components/layout/main-layout';
 
-export default function AddClubMediaPage({ params }: { params: { id: string } }) {
+export default function AddClubMediaPage() {
+  const params = useParams<{ id: string }>();
   const [filePath, setFilePath] = useState<string>('');
   const [fileType, setFileType] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);

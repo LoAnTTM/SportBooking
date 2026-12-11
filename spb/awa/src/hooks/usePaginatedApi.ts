@@ -21,16 +21,16 @@ export function usePaginatedApi<T>(
   const { onSuccess, onError, dependencies = [], skip = false } = options;
 
   useEffect(() => {
-    if (skip) {
-      setLoading(false);
-      return;
-    }
+    if (skip) return;
 
+    let cancelled = false;
     const fetchData = async () => {
+      if (cancelled) return;
       setLoading(true);
       try {
         const response = await apiFunction(params);
         
+        if (cancelled) return;
         if (response.success && response.data) {
           setData(response.data.items);
           setTotal(response.data.total);
@@ -46,17 +46,21 @@ export function usePaginatedApi<T>(
           }
         }
       } catch (err) {
+        if (cancelled) return;
         const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
         setError(errorMessage);
         if (onError) {
           onError(errorMessage);
         }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchData();
+    queueMicrotask(fetchData);
+    return () => {
+      cancelled = true;
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params, ...dependencies, skip]);
 
@@ -64,5 +68,5 @@ export function usePaginatedApi<T>(
     setParams((prev) => ({ ...prev, ...newParams }));
   };
 
-  return { data, total, loading, error, params, updateParams };
+  return { data, total, loading: !skip && loading, error, params, updateParams };
 }

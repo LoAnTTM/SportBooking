@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 interface UnitPrice {
@@ -76,7 +76,8 @@ interface BookedTime {
   booking_day: string;
 }
 
-export default function UnitDetailsPage({ params }: { params: { id: string } }) {
+export default function UnitDetailsPage() {
+  const params = useParams<{ id: string }>();
   const router = useRouter();
   const [unit, setUnit] = useState<Unit | null>(null);
   const [bookedTimes, setBookedTimes] = useState<BookedTime[]>([]);

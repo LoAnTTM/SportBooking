@@ -18,16 +18,16 @@ export function useApi<T>(
   const { onSuccess, onError, dependencies = [], skip = false } = options;
 
   useEffect(() => {
-    if (skip) {
-      setLoading(false);
-      return;
-    }
+    if (skip) return;
 
+    let cancelled = false;
     const fetchData = async () => {
+      if (cancelled) return;
       setLoading(true);
       try {
         const response = await apiFunction();
         
+        if (cancelled) return;
         if (response.success && response.data) {
           setData(response.data);
           setError(null);
@@ -42,19 +42,23 @@ export function useApi<T>(
           }
         }
       } catch (err) {
+        if (cancelled) return;
         const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
         setError(errorMessage);
         if (onError) {
           onError(errorMessage);
         }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
-    fetchData();
+    queueMicrotask(fetchData);
+    return () => {
+      cancelled = true;
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...dependencies, skip]);
 
-  return { data, loading, error };
+  return { data, loading: !skip && loading, error };
 }

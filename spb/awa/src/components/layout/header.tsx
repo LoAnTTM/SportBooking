@@ -20,30 +20,37 @@ const Header = ({ title, showSearch = false }: HeaderProps) => {
   const [userInitials, setUserInitials] = useState("AD");
 
   useEffect(() => {
-    // Get user data from localStorage
-    const userStr = localStorage.getItem('user');
-    if (userStr) {
-      try {
-        const userData = JSON.parse(userStr);
-        if (userData.full_name) {
-          setUserName(userData.full_name);
-          // Get initials from full name
-          const nameParts = userData.full_name.split(' ');
-          if (nameParts.length >= 2) {
-            setUserInitials(`${nameParts[0][0]}${nameParts[1][0]}`);
-          } else {
-            setUserInitials(userData.full_name.substring(0, 2).toUpperCase());
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      // Get user data from localStorage
+      const userStr = localStorage.getItem('user');
+      if (userStr) {
+        try {
+          const userData = JSON.parse(userStr);
+          if (userData.full_name) {
+            setUserName(userData.full_name);
+            // Get initials from full name
+            const nameParts = userData.full_name.split(' ');
+            if (nameParts.length >= 2) {
+              setUserInitials(`${nameParts[0][0]}${nameParts[1][0]}`);
+            } else {
+              setUserInitials(userData.full_name.substring(0, 2).toUpperCase());
+            }
+          } else if (userData.email) {
+            // Use email username as fallback
+            const emailName = userData.email.split('@')[0];
+            setUserName(emailName);
+            setUserInitials(emailName.substring(0, 2).toUpperCase());
           }
-        } else if (userData.email) {
-          // Use email username as fallback
-          const emailName = userData.email.split('@')[0];
-          setUserName(emailName);
-          setUserInitials(emailName.substring(0, 2).toUpperCase());
+        } catch (err) {
+          console.error('Failed to parse user data:', err);
         }
-      } catch (err) {
-        console.error('Failed to parse user data:', err);
       }
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleLogout = async () => {
