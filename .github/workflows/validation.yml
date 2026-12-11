@@ -160,7 +160,23 @@ jobs:
           bundler-cache: true
           working-directory: spb/uma
       - run: npm ci
-      - run: bundle exec pod install
+      - name: Install iOS dependencies
+        run: |
+          if [ -z "$MAPBOX_DOWNLOADS_TOKEN" ]; then
+            echo "::error::Configure the repository secret MAPBOX_DOWNLOADS_TOKEN to download the Mapbox iOS SDK."
+            exit 1
+          fi
+          umask 077
+          credentials="$HOME/.netrc"
+          (set -o noclobber; printf 'machine api.mapbox.com\nlogin mapbox\npassword %s\n' "$MAPBOX_DOWNLOADS_TOKEN" > "$credentials")
+          trap 'rm -f "$credentials"' EXIT
+          if [ -f Podfile.lock ]; then
+            bundle exec pod install --deployment
+          else
+            bundle exec pod install
+          fi
+        env:
+          MAPBOX_DOWNLOADS_TOKEN: ${{ secrets.MAPBOX_DOWNLOADS_TOKEN }}
         working-directory: spb/uma/ios
       - uses: actions/upload-artifact@v4
         with:
