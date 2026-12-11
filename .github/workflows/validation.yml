@@ -36,6 +36,12 @@ jobs:
         if: ${{ !cancelled() && matrix.app == 'awa' }}
       - run: npm test -- --ci --runInBand
         if: ${{ !cancelled() && matrix.app != 'awa' }}
+      - name: Bundle Android JavaScript
+        if: ${{ matrix.app != 'awa' }}
+        run: npx --no-install react-native bundle --platform android --dev false --entry-file index.js --bundle-output "$RUNNER_TEMP/android.bundle" --assets-dest "$RUNNER_TEMP/android-assets" --max-workers 2
+      - name: Bundle iOS JavaScript
+        if: ${{ matrix.app == 'uma' }}
+        run: npx --no-install react-native bundle --platform ios --dev false --entry-file index.js --bundle-output "$RUNNER_TEMP/ios.bundle" --assets-dest "$RUNNER_TEMP/ios-assets" --max-workers 2
   npm-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
