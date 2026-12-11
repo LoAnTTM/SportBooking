@@ -1,7 +1,5 @@
 # log
 log/*
-# go.sum
-go.sum
 # executable file 
 build/
 

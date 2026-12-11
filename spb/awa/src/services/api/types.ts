@@ -28,7 +28,7 @@ export interface LoginRequest {
 
 export interface AuthResponse {
   access_token: string;
-  user: User;
+  user: Omit<User, "role"> & { role: string };
 }
 
 export interface RefreshResponse {
