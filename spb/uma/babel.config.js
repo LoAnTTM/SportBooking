@@ -3,7 +3,7 @@ module.exports = function (api) {
   return {
     presets: ['module:@react-native/babel-preset'],
     plugins: [
-      ['module:react-native-dotenv'],
+      ...(process.env.NODE_ENV === 'test' ? [] : [['module:react-native-dotenv']]),
       ['react-native-reanimated/plugin'],
       [
         'module-resolver',
