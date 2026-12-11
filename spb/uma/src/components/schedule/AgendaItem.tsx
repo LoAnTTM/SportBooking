@@ -7,13 +7,9 @@ import { ShadowedView } from 'react-native-fast-shadow';
 import { DEFAULT_ICON_SIZE, fontFamily, fontSize, IColorScheme, Radius } from '@/constants';
 import { ThemeContext } from '@/contexts/theme';
 import { hp, wp } from '@/helpers/dimensions';
-import { stringTimeToDateTime } from '@/helpers/function';
-import { MainStackParamList } from '@/screens/main';
 import { CalendarEvent } from '@/services/types';
 import TimeCircleIcon from '@/ui/icon/TimeCircle';
 import WalletIcon from '@/ui/icon/Wallet';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 interface ItemProps {
   item: CalendarEvent;

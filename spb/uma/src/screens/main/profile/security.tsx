@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext } from 'react';
 import {
   SafeAreaView, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View
 } from 'react-native';

@@ -1,4 +1,4 @@
-import React, { FC, useContext, useEffect, useState } from 'react';
+import React, { FC, useContext, useEffect } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { ShadowedView } from 'react-native-fast-shadow';
 import { useShallow } from 'zustand/shallow';

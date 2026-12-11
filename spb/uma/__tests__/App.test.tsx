@@ -7,9 +7,6 @@ import App from '../src/app';
 
 jest.mock('@rnmapbox/maps', () => ({ setAccessToken: jest.fn() }));
 jest.mock('react-native-splash-screen', () => ({ hide: jest.fn() }));
-jest.mock('@env', () => ({ MAPBOX_ACCESS_TOKEN: 'test-token' }), {
-  virtual: true,
-});
 jest.mock('@/hooks/useLocationTracking', () => ({
   useLocationTracking: jest.fn(),
 }));

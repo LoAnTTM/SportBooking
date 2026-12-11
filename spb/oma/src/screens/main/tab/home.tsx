@@ -31,7 +31,7 @@ const ClubHomeScreen: FC = () => {
   useEffect(() => {
     fetchClubByOwner(userId);
     fetchSportTypes();
-  }, [fetchClubByOwner]);
+  }, [fetchClubByOwner, fetchSportTypes, userId]);
 
   useEffect(() => {
     if (club?.address) {

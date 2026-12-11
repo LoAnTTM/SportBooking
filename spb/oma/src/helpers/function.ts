@@ -1,5 +1,3 @@
-import { jwtDecode } from 'jwt-decode';
-
 import { CalendarEvent, CalendarSection } from '@/services/types';
 import { OrderModel } from '@/types/model';
 

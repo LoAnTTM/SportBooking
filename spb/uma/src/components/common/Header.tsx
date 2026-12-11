@@ -2,7 +2,6 @@ import React, { FC, useCallback, useContext } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import LocationInfo from '@/components/common/LocationInfo';
-import NotificationBell from '@/components/common/NotificationBell';
 import SearchBar from '@/components/common/SearchBar';
 import { IColorScheme } from '@/constants';
 import { ThemeContext } from '@/contexts/theme';
@@ -20,10 +19,6 @@ const Header: FC = () => {
     updateAddress();
   }, [updateAddress]);
 
-  const handleNotificationPress = useCallback(() => {
-    console.log('Notifications pressed');
-  }, []);
-
   return (
     <View style={styles.container}>
       <View style={styles.topBar}>
@@ -32,11 +27,6 @@ const Header: FC = () => {
           subtitle={address as string}
           onPress={handleLocationPress}
         />
-        {/* <NotificationBell
-          color={theme.icon}
-          hasNotifications={true}
-          onPress={handleNotificationPress}
-        /> */}
       </View>
       <SearchBar />
     </View>

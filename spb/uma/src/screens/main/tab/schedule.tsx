@@ -83,7 +83,7 @@ const Schedule: React.FC = () => {
         </TouchableOpacity>
       </View>
     );
-  }, [styles, theme.primary, theme.white, onRefresh]);
+  }, [styles, theme.primary, onRefresh]);
 
   // Custom mark today and days with bookings
   const markedDates = useMemo(() => {

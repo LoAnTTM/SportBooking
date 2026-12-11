@@ -28,7 +28,7 @@ const EdgeResize: FC<Props> = ({
   const snapSizePx = HOUR_BLOCK_HEIGHT / 2;
   const snapToInterval = useCallback((value: number) => {
     return Math.round(value / snapSizePx) * snapSizePx;
-  }, []);
+  }, [snapSizePx]);
 
   const startHeight = useRef<number>(0);
   const startTop = useRef<number>(0);

@@ -9,7 +9,7 @@ import { DEFAULT_ICON_SIZE, fontFamily, fontSize, IColorScheme, Radius } from '@
 import { ThemeContext } from '@/contexts/theme';
 import { getDate } from '@/helpers/datetime';
 import { hp, wp } from '@/helpers/dimensions';
-import { stringDateToDate, stringTimeToNumberTime } from '@/helpers/function';
+import { stringTimeToNumberTime } from '@/helpers/function';
 import i18n from '@/helpers/i18n';
 import { TimeRange } from '@/services/types';
 import CloseIcon from '@/ui/icon/Close';
@@ -60,7 +60,7 @@ const TimeSelectionModal: FC<Props> = ({ onClose, visible, onSelectTime }) => {
         color: theme.color3,
       })),
     }));
-  }, [bookedTimes, currentDate]);
+  }, [bookedTimes, currentDate, theme.color3]);
 
   const fullStringDate = (timeHHmm: string, date: string): string => {
     return `${date} ${timeHHmm}:00`;

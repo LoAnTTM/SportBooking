@@ -8,7 +8,6 @@ import { hp, wp } from '@/helpers/dimensions';
 import { MainStackParamList } from '@/screens/main';
 import { UnitCard } from '@/services/types';
 import FloatButton from '@/ui/button/FloatButton';
-import IconButton from '@/ui/button/IconButton';
 import AddCategoryIcon from '@/ui/icon/AddCategory';
 import DollarCircleIcon from '@/ui/icon/DollarCircle';
 import FullFillLocationIcon from '@/ui/icon/FullFillLocation';

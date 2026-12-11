@@ -1,6 +1,6 @@
 import React, { FC, useContext, useEffect } from 'react';
 import {
-  Alert, FlatList, Image, StyleSheet, Switch, Text, TouchableOpacity, View
+  FlatList, Image, StyleSheet, Text, TouchableOpacity, View
 } from 'react-native';
 import { ShadowedView } from 'react-native-fast-shadow';
 import { useShallow } from 'zustand/shallow';
@@ -32,7 +32,7 @@ const UnitManagementScreen: FC = () => {
 
   useEffect(() => {
     fetchClubByOwner(userId);
-  }, []);
+  }, [fetchClubByOwner, userId]);
 
   // Handle add unit
   const handleAddUnit = () => {

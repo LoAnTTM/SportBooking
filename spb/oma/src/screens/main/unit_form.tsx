@@ -122,7 +122,7 @@ const UnitFormScreen: FC = () => {
   useEffect(() => {
     getDistrict(unit.address.provinceId);
     getWard(unit.address.districtId);
-  }, [getDistrict, getWard]);
+  }, [getDistrict, getWard, unit.address.districtId, unit.address.provinceId]);
 
   // Handle update unit field
   const handleUpdateUnitField = (field: keyof UnitModel, value: any) => {

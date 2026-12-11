@@ -1,5 +1,5 @@
 import {
-  AddressModel, GeographyModel, MediaModel, NotificationModel, OrderModel, SportTypeModel,
+  GeographyModel, NotificationModel, OrderModel, SportTypeModel,
   UnitModel, UnitPagination
 } from '@/types/model';
 

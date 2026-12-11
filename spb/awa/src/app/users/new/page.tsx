@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 
 import MainLayout from '@/components/layout/main-layout';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,14 @@ interface Role {
 }
 
 export default function NewUserPage() {
+  return (
+    <Suspense fallback={<p>Loading user form…</p>}>
+      <NewUserForm />
+    </Suspense>
+  );
+}
+
+function NewUserForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const editUserId = searchParams?.get('edit');

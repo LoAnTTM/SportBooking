@@ -1,4 +1,4 @@
-import React, { FC, PropsWithChildren, useContext, useEffect } from 'react';
+import React, { FC, PropsWithChildren, useContext } from 'react';
 import { Modal, StyleSheet, TouchableWithoutFeedback, View } from 'react-native';
 import Toast from 'react-native-toast-message';
 

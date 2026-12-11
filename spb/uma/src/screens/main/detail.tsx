@@ -48,7 +48,7 @@ const Detail: FC<Props> = ({ route }) => {
     };
 
     fetchAPI();
-  }, [fetchDetailUnit, unitId]);
+  }, [fetchDetailUnit, latitude, longitude, unitId]);
 
   if (unit.id !== unitId) {
     return (

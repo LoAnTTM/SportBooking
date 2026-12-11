@@ -1,6 +1,5 @@
 import React, { FC, useContext, useState } from 'react';
 import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DEFAULT_ICON_SIZE, fontFamily, fontSize, IColorScheme, Radius } from '@/constants';
 import { ThemeContext } from '@/contexts/theme';
@@ -33,8 +32,7 @@ const PayRedirectModal: FC<PayRedirectModalProps> = ({
   onPaymentComplete,
 }) => {
   const { theme } = useContext(ThemeContext);
-  const insets = useSafeAreaInsets();
-  const styles = createStyles(theme, insets);
+  const styles = createStyles(theme);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleOpenPaymentUrl = async () => {
@@ -115,7 +113,7 @@ const PayRedirectModal: FC<PayRedirectModalProps> = ({
   );
 };
 
-const createStyles = (theme: IColorScheme, insets: any) =>
+const createStyles = (theme: IColorScheme) =>
   StyleSheet.create({
     container: {
       backgroundColor: theme.backgroundLight,

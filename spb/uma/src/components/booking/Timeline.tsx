@@ -60,7 +60,7 @@ const TimelineDay: FC<Props> = (props) => {
   const snapSizePx = HOUR_BLOCK_HEIGHT / 2;
   const snapToInterval = useCallback((value: number) => {
     return Math.round(value / snapSizePx) * snapSizePx;
-  }, []);
+  }, [snapSizePx]);
 
   const startTop = useRef<number>(0);
   const panResponder = useRef(

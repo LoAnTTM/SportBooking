@@ -1,6 +1,6 @@
 import { debounce } from 'lodash';
 import React, { FC, useEffect, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useShallow } from 'zustand/shallow';
 
 import {

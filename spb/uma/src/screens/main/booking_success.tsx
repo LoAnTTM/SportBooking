@@ -1,4 +1,4 @@
-import React, { FC, useContext, useEffect } from 'react';
+import React, { FC, useCallback, useContext, useEffect } from 'react';
 import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useShallow } from 'zustand/shallow';
 
@@ -15,22 +15,27 @@ import LocationIcon from '@/ui/icon/Location';
 import SuccessIcon from '@/ui/icon/Tick';
 import ClockIcon from '@/ui/icon/TimeCircle';
 import { useOrderStore } from '@/zustand';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-type BookingSuccessRouteProp = RouteProp<MainStackParamList, 'BookingSuccess'>;
 
 const BookingSuccessScreen: FC = () => {
   const { theme } = useContext(ThemeContext);
   const styles = createStyles(theme);
   const navigation =
     useNavigation<NativeStackNavigationProp<MainStackParamList>>();
-  const route = useRoute<BookingSuccessRouteProp>();
 
   // Get booking confirmation details from store or route params
   const bookingDetails = useOrderStore(
     useShallow((state) => state.lastBooking)
   );
+
+  const handleBackToHome = useCallback(() => {
+    navigation.reset({
+      index: 0,
+      // @ts-ignore
+      routes: [{ name: 'Main' }],
+    });
+  }, [navigation]);
 
   // Prevent going back to booking page
   useEffect(() => {
@@ -43,21 +48,13 @@ const BookingSuccessScreen: FC = () => {
     );
 
     return () => backHandler.remove();
-  }, []);
+  }, [handleBackToHome]);
 
   const handleViewBookings = () => {
     navigation.reset({
       index: 0,
       // @ts-ignore
       routes: [{ name: 'Main' }, { name: 'Tabs' }, { name: 'Schedule' }],
-    });
-  };
-
-  const handleBackToHome = () => {
-    navigation.reset({
-      index: 0,
-      // @ts-ignore
-      routes: [{ name: 'Main' }],
     });
   };
 
